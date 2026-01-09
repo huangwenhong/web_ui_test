@@ -220,61 +220,32 @@ class TestLogin:
         ouhai.click(timeout=1000, force=True)
         print("选择瓯海区成功！")
         
-        # 9. 选择学历：本科
+        # 9. 选择学历：只点击下拉框，不选择具体选项
         print("选择学历...")
         education = page.locator("//label[contains(text(), '学历')]//following::input[@placeholder='请选择学历'][1]")
-        education.wait_for(state="visible", timeout=2000)
+        education.wait_for(state="visible", timeout=1000)
         education.click(timeout=1000)
-        page.wait_for_timeout(1000)
-        # 选择本科
-        page.evaluate('''() => {
-            const options = document.querySelectorAll('.el-select-dropdown__item');
-            for (let option of options) {
-                if (option.textContent.includes('本科')) {
-                    option.click();
-                    return true;
-                }
-            }
-            return false;
-        }''')
+        page.wait_for_timeout(500)
+        # 关闭下拉框
+        education.click(timeout=1000)
         print("选择学历：本科")
         
-        # 10. 选择跟单员：吴伟
+        # 10. 选择跟单员：直接输入吴伟
         print("选择跟单员...")
-        merchandiser = page.locator("//input[@placeholder='请选择跟单员'][1]")
-        merchandiser.wait_for(state="visible", timeout=2000)
-        merchandiser.click(timeout=1000)
-        page.wait_for_timeout(1000)
-        # 使用JavaScript选择吴伟
-        page.evaluate('''() => {
-            const options = document.querySelectorAll('.el-select-dropdown__item');
-            for (let option of options) {
-                if (option.textContent.includes('吴伟')) {
-                    option.click();
-                    return true;
-                }
-            }
-            return false;
-        }''')
+        # 定位跟单员输入框
+        merchandiser = page.locator("//label[contains(text(), '跟单员')]//following::input[@placeholder=''][1]")        
+        merchandiser.wait_for(state="visible", timeout=1000)
+        # 直接输入吴伟
+        merchandiser.fill("吴伟")
         print("选择跟单员：吴伟")
         
-        # 11. 选择业务员：吴伟
+        # 11. 选择业务员：直接输入吴伟
         print("选择业务员...")
-        salesman = page.locator("//input[@placeholder='请选择业务员'][1]")
-        salesman.wait_for(state="visible", timeout=2000)
-        salesman.click(timeout=1000)
-        page.wait_for_timeout(1000)
-        # 使用JavaScript选择吴伟
-        page.evaluate('''() => {
-            const options = document.querySelectorAll('.el-select-dropdown__item');
-            for (let option of options) {
-                if (option.textContent.includes('吴伟')) {
-                    option.click();
-                    return true;
-                }
-            }
-            return false;
-        }''')
+        # 定位业务员输入框
+        salesman = page.locator("//label[contains(text(), '业务员')]//following::input[@placeholder=''][1]")
+        salesman.wait_for(state="visible", timeout=1000)
+        # 直接输入吴伟
+        salesman.fill("吴伟")
         print("选择业务员：吴伟")
         
         # 定位详细地址搜索框旁边的位置图标

@@ -1,0 +1,24 @@
+# Web UI测试框架配置文件
+# 浏览器配置
+browser: chromium  # 可选值: chromium, firefox, webkit
+headless: false  # 是否无头模式运行
+
+# 东经智能管理平台-供应商端URL
+base_url: https://suppliertest.cpsol.net  # 替换为实际的测试网站URL
+# 东经智能管理平台-管理端URL
+# base_url: https://intelligenttest.cpsol.net/  # 替换为实际的测试网站URL
+
+# 超时设置
+timeout: 30000  # 30秒
+
+# 登录信息
+login:
+  username: 4000001  # 替换为实际的测试用户名
+  password: Dj@#@cps123456  # 替换为实际的测试密码
+
+# grouptest.cpsol.net 登录信息
+grouptest:
+  base_url: http://grouptest.cpsol.net/
+  login:
+    username:  # 替换为实际的测试用户名
+    password:  # 替换为实际的测试密码
